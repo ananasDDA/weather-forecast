@@ -1,0 +1,9 @@
+# Данные копятся локально и в репозиторий не идут. Данные Гисметео распространять нельзя
+data/weather.sqlite
+data/cache/
+data/*.log
+data/gismeteo_html/*
+!data/gismeteo_html/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+.venv/
