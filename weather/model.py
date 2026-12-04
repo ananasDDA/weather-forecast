@@ -59,7 +59,7 @@ def mae_table(preds, y):
         err = preds.loc[ok, c] - y[ok]
         rows[c] = {"MAE, °C": err.abs().mean(), "RMSE, °C": np.sqrt((err ** 2).mean()),
                    "доля ошибок ≤ 2 °C": (err.abs() <= 2).mean(), "дней": int(ok.sum())}
-    return pd.DataFrame(rows).T.sort_values("MAE, °C")
+    return pd.DataFrame.from_dict(rows, orient="index").sort_values("MAE, °C")
 
 
 def bucket_probs(mu, sigma, buckets):

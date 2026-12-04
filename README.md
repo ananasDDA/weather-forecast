@@ -6,15 +6,13 @@
 2. Прогноз максимальной температуры на завтра. Учимся на открытом архиве Open-Meteo, сравниваем с простыми базовыми прогнозами и с настоящим прогнозом погоды.
 3. Polymarket ради интереса. Берём цены на рынках «максимум температуры в Москве» и сравниваем с нашими вероятностями.
 
-## Ноутбуки
+## Ноутбук
 
-| Ноутбук | Colab |
-|---|---|
-| Парсер Гисметео | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananasDDA/weather-forecast/blob/main/notebooks/01_gismeteo_parser.ipynb) |
-| Прогноз на завтра | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananasDDA/weather-forecast/blob/main/notebooks/02_forecast_experiment.ipynb) |
-| Polymarket | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananasDDA/weather-forecast/blob/main/notebooks/03_polymarket.ipynb) |
+Всё в одном ноутбуке `notebooks/weather.ipynb`. Парсер Гисметео по шагам, свой прогноз и сравнение с Polymarket.
 
-Ноутбуки запускаются сверху вниз. Первая ячейка ставит пакеты, в Colab ещё и клонирует репозиторий. Сохранённые выводы получены локально 4 декабря 2026.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananasDDA/weather-forecast/blob/main/notebooks/weather.ipynb)
+
+Запускается сверху вниз. В Colab первая ячейка сама клонирует репозиторий, все нужные пакеты там уже стоят. Сохранённые выводы получены 4 декабря 2026 в чистой копии репозитория, поэтому парсер в них работает на синтетическом примере.
 
 ## Важно про Гисметео
 
@@ -38,7 +36,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python tests/test_gismeteo.py          # проверка парсера на синтетической разметке
 python collect.py --city moscow        # один замер в data/weather.sqlite
-jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/weather.ipynb
 ```
 
 Другой город добавляется в `weather/cities.py`. Нужны часть адреса на Гисметео, координаты и часовой пояс.
@@ -59,7 +57,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 
 | Метод | MAE, °C | RMSE, °C |
 |---|---|---|
-| Градиентный бустинг | 2.00 | 2.59 |
+| Градиентный бустинг | 1.99 | 2.59 |
 | Линейная регрессия | 2.07 | 2.64 |
 | Персистентность (завтра как сегодня) | 2.16 | 2.90 |
 | Климатология | 3.88 | 4.83 |
@@ -74,7 +72,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 
 Наши модели лишь немного лучше персистентности. Настоящий прогноз вдвое точнее. У нас одна точка и никаких данных об атмосфере вокруг, так что это ожидаемо. Модель годится как учебный базовый уровень, не больше.
 
-Сравнить с Гисметео пока нельзя, есть один замер. Код в конце второго ноутбука уже готов. Если сохранять страницу «10 дней» каждый день, через месяц будет около 30 точек.
+Сравнить с Гисметео пока нельзя, есть один замер. Ячейка для сравнения уже есть в конце второй части ноутбука. Если сохранять страницу «10 дней» каждый день, через месяц будет около 30 точек.
 
 ### Polymarket
 
@@ -86,7 +84,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 |---|---|---|
 | Рынок | 0.49 | 14 из 20 |
 | Прогноз Open-Meteo за сутки | 0.30 | 7 из 20 |
-| Наш бустинг | 0.12 | 4 из 20 |
+| Наш бустинг | 0.13 | 5 из 20 |
 
 Рынок заметно лучше. Выборка крошечная, это иллюстрация, а не вывод. Никаких сделок проект не делает и делать не должен.
 
@@ -103,7 +101,7 @@ weather-forecast/
 │   ├── storage.py             # SQLite
 │   ├── cities.py              # настройки городов
 │   └── net.py                 # HTTP с повторами и полным логом ошибок
-├── notebooks/                 # три ноутбука с выводами
+├── notebooks/weather.ipynb    # всё в одном ноутбуке, с выводами
 ├── tests/                     # тест парсера и синтетическая разметка
 └── data/                      # база, кэш, сохранённые страницы (не в git)
 ```
