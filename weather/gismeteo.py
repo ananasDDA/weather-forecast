@@ -114,3 +114,19 @@ def fetch(path, i_have_permission=False):
     time.sleep(DELAY_SECONDS)
     log.info("GET %s", url)
     return net.get(url, as_json=False, retries=2)
+
+
+def offline_pages(folder="data/gismeteo_html"):
+    """Страницы без сайта. Сначала сохранённые вручную, иначе синтетический пример из tests/.
+
+    Возвращает html страницы «10 дней», html главной, время сохранения и флаг примера.
+    """
+    from pathlib import Path
+    pages = {page_kind(p.read_text(encoding="utf-8"))[0]: p for p in sorted(Path(folder).glob("*.htm*"))}
+    if {"main", "10-days"} <= pages.keys():
+        saved = datetime.fromtimestamp(pages["10-days"].stat().st_mtime)
+        return pages["10-days"].read_text(encoding="utf-8"), pages["main"].read_text(encoding="utf-8"), saved, False
+    log.warning("Сохранённых страниц нет, беру синтетический пример, числа выдуманы")
+    tests = Path(__file__).resolve().parent.parent / "tests"
+    return ((tests / "sample_10days.html").read_text(encoding="utf-8"), (tests / "sample_main.html").read_text(encoding="utf-8"),
+            datetime(2026, 12, 31, 9, 0), True)
